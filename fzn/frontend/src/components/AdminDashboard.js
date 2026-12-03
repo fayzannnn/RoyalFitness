@@ -7,6 +7,7 @@ import {
   BarChart, Bar, LineChart, Line, AreaChart, Area,
   XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend,
 } from "recharts";
+import { Modal, Skeleton } from "./ui";
 
 export default function AdminDashboard() {
   const [activeSection, setActiveSection] = useState("dashboard");
@@ -604,7 +605,13 @@ export default function AdminDashboard() {
               </button>
             </div>
 
-            {memberLoading && <p className="ad-empty" style={{ marginBottom:16 }}>Loading profile...</p>}
+            {memberLoading && (
+              <div className="ad-profile-skeleton" role="status" aria-label="Loading member profile">
+                <Skeleton style={{ width: "100%", height: 52 }} />
+                <Skeleton style={{ width: "76%", height: 18 }} />
+                <Skeleton style={{ width: "90%", height: 120 }} />
+              </div>
+            )}
 
             {members.length === 0 ? (
               <div className="ad-card"><p className="ad-empty">No members yet.</p></div>
@@ -1680,15 +1687,12 @@ export default function AdminDashboard() {
       )}
 
       {/* ── Add Trainer Modal ── */}
-      {showAddModal && (
-        <div style={{
-          position:"fixed", inset:0, zIndex:300,
-          background:"rgba(0,0,0,0.75)", backdropFilter:"blur(6px)",
-          display:"flex", alignItems:"center", justifyContent:"center",
-          padding:20,
-        }}
-          onClick={e => { if (e.target === e.currentTarget) setShowAddModal(false); }}
-        >
+      <Modal
+        open={showAddModal}
+        onClose={() => setShowAddModal(false)}
+        title="Add new trainer"
+        className="ad-add-modal"
+      >
           <div style={{
             background:"#111", border:"1px solid #222",
             borderRadius:16, width:"100%", maxWidth:500,
@@ -1789,8 +1793,7 @@ export default function AdminDashboard() {
               </div>
             </form>
           </div>
-        </div>
-      )}
+      </Modal>
 
     </>
   );

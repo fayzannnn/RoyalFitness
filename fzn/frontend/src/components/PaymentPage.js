@@ -2,6 +2,7 @@ import React from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import API from "../api";
 import { PLAN_PRICES, resolvePlan } from "../membershipPlans";
+import { Modal } from "./ui";
 
 const loadRazorpayScript = () =>
   new Promise((resolve) => {
@@ -270,14 +271,6 @@ export default function PaymentPage() {
           margin: 4px 0;
         }
 
-        /* ── Cash modal overlay ── */
-        .pp-modal-bg {
-          position: fixed; inset: 0; z-index: 500;
-          background: rgba(0,0,0,0.8);
-          backdrop-filter: blur(6px);
-          display: flex; align-items: center; justify-content: center;
-          padding: 24px;
-        }
         .pp-modal {
           background: #111;
           border: 1px solid #222;
@@ -343,9 +336,12 @@ export default function PaymentPage() {
       `}</style>
 
       {/* ── Cash confirmation modal ── */}
-      {showCashModal && (
-        <div className="pp-modal-bg" onClick={e => { if (e.target === e.currentTarget) setShowCashModal(false); }}>
-          <div className="pp-modal">
+      <Modal
+        open={showCashModal}
+        onClose={() => setShowCashModal(false)}
+        title="Confirm cash payment"
+        className="pp-modal"
+      >
             <div className="pp-modal-icon">💵</div>
             <div className="pp-modal-title">CONFIRM CASH PAYMENT</div>
             <p className="pp-modal-body">
@@ -367,9 +363,7 @@ export default function PaymentPage() {
                 {cashLoading ? "Confirming..." : "Confirm Cash Payment →"}
               </button>
             </div>
-          </div>
-        </div>
-      )}
+      </Modal>
 
       <div className="pp-root">
         <div className="pp-wrap">

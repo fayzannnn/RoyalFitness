@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { GoogleLogin } from "@react-oauth/google";
 import API from "../api";
+import { Input } from "./ui";
 
 export default function Login() {
   const [view, setView] = useState("login");
@@ -393,16 +394,16 @@ export default function Login() {
                 <div className="lg-divider" />
                 <form onSubmit={loginUser}>
                   <div className="lg-field">
-                    <label className="lg-label">Email Address</label>
-                    <input className={`lg-input ${errors.email ? "err" : ""}`}
+                    <Input id="login-email" label="Email Address"
+                      className={`lg-input ${errors.email ? "err" : ""}`}
                       type="email" placeholder="you@example.com"
                       value={loginForm.email}
+                      error={errors.email}
                       onChange={e => { setLoginForm(f => ({ ...f, email: e.target.value })); clearErrors(); }} />
-                    {errors.email && <span className="lg-err-text">{errors.email}</span>}
                   </div>
                   <div className="lg-field">
-                    <label className="lg-label">Password</label>
-                    <input className={`lg-input ${errors.password ? "err" : ""}`}
+                    <label className="lg-label" htmlFor="login-password">Password</label>
+                    <input id="login-password" className={`lg-input ${errors.password ? "err" : ""}`}
                       type="password" placeholder="Your password"
                       value={loginForm.password}
                       onChange={e => { setLoginForm(f => ({ ...f, password: e.target.value })); clearErrors(); }} />
@@ -436,7 +437,7 @@ export default function Login() {
                   </button>
                 </form>
                 {/* Google Sign-In */}
-                <div style={{ marginTop:20 }}>
+                <div className="lg-google-login" style={{ marginTop:20 }}>
                   <div style={{ display:"flex", alignItems:"center", gap:12, marginBottom:16 }}>
                     <div style={{ flex:1, height:1, background:"#1a1a1a" }} />
                     <span style={{ fontSize:11, color:"#444", letterSpacing:"1px", textTransform:"uppercase" }}>or continue with</span>
@@ -448,7 +449,7 @@ export default function Login() {
                     theme="filled_black"
                     shape="rectangular"
                     size="large"
-                    width="100%"
+                    width="280"
                     text="signin_with"
                   />
                 </div>
@@ -477,24 +478,24 @@ export default function Login() {
                 <div className="lg-divider" />
                 <form onSubmit={registerUser}>
                   <div className="lg-field">
-                    <label className="lg-label">Full Name</label>
-                    <input className={`lg-input ${errors.fullname ? "err" : ""}`}
+                    <label className="lg-label" htmlFor="reg-fullname">Full Name</label>
+                    <input id="reg-fullname" className={`lg-input ${errors.fullname ? "err" : ""}`}
                       type="text" placeholder="e.g. Rahul Sharma"
                       value={regForm.fullname}
                       onChange={e => { setRegForm(f => ({ ...f, fullname: e.target.value })); clearErrors(); }} />
                     {errors.fullname && <span className="lg-err-text">{errors.fullname}</span>}
                   </div>
                   <div className="lg-field">
-                    <label className="lg-label">Email Address</label>
-                    <input className={`lg-input ${errors.email ? "err" : ""}`}
+                    <label className="lg-label" htmlFor="reg-email">Email Address</label>
+                    <input id="reg-email" className={`lg-input ${errors.email ? "err" : ""}`}
                       type="email" placeholder="you@example.com"
                       value={regForm.email}
                       onChange={e => { setRegForm(f => ({ ...f, email: e.target.value })); clearErrors(); }} />
                     {errors.email && <span className="lg-err-text">{errors.email}</span>}
                   </div>
                   <div className="lg-field">
-                    <label className="lg-label">Password</label>
-                    <input className={`lg-input ${errors.password ? "err" : ""}`}
+                    <label className="lg-label" htmlFor="reg-password">Password</label>
+                    <input id="reg-password" className={`lg-input ${errors.password ? "err" : ""}`}
                       type="password" placeholder="Min 6 characters"
                       value={regForm.password}
                       onChange={e => { setRegForm(f => ({ ...f, password: e.target.value })); clearErrors(); }} />
@@ -511,7 +512,7 @@ export default function Login() {
                   </button>
                 </form>
                 {/* Google Sign-Up */}
-                <div style={{ marginTop:20 }}>
+                <div className="lg-google-login" style={{ marginTop:20 }}>
                   <div style={{ display:"flex", alignItems:"center", gap:12, marginBottom:16 }}>
                     <div style={{ flex:1, height:1, background:"#1a1a1a" }} />
                     <span style={{ fontSize:11, color:"#444", letterSpacing:"1px", textTransform:"uppercase" }}>or sign up with</span>
@@ -523,7 +524,7 @@ export default function Login() {
                     theme="filled_black"
                     shape="rectangular"
                     size="large"
-                    width="100%"
+                    width="280"
                     text="signup_with"
                   />
                 </div>
@@ -544,8 +545,8 @@ export default function Login() {
                 <div className="lg-divider" />
                 <form onSubmit={sendOTP}>
                   <div className="lg-field">
-                    <label className="lg-label">Email Address</label>
-                    <input className={`lg-input ${errors.forgotEmail ? "err" : ""}`}
+                    <label className="lg-label" htmlFor="forgot-email">Email Address</label>
+                    <input id="forgot-email" className={`lg-input ${errors.forgotEmail ? "err" : ""}`}
                       type="email" placeholder="you@example.com"
                       value={forgotEmail}
                       onChange={e => { setForgotEmail(e.target.value); clearErrors(); }} />
@@ -569,8 +570,8 @@ export default function Login() {
                 <div className="lg-divider" />
                 <form onSubmit={verifyOTP}>
                   <div className="lg-field">
-                    <label className="lg-label">6-Digit OTP</label>
-                    <input className={`lg-input ${errors.otp ? "err" : ""}`}
+                    <label className="lg-label" htmlFor="reset-otp">6-Digit OTP</label>
+                    <input id="reset-otp" className={`lg-input ${errors.otp ? "err" : ""}`}
                       type="text" placeholder="Enter OTP" maxLength={6}
                       value={otpForm.otp}
                       onChange={e => { setOtpForm(f => ({ ...f, otp: e.target.value })); clearErrors(); }} />
@@ -582,8 +583,8 @@ export default function Login() {
                     </div>
                   )}
                   <div className="lg-field">
-                    <label className="lg-label">New Password</label>
-                    <input className={`lg-input ${errors.newPassword ? "err" : ""}`}
+                    <label className="lg-label" htmlFor="reset-password">New Password</label>
+                    <input id="reset-password" className={`lg-input ${errors.newPassword ? "err" : ""}`}
                       type="password" placeholder="Min 6 characters"
                       value={otpForm.newPassword}
                       onChange={e => { setOtpForm(f => ({ ...f, newPassword: e.target.value })); clearErrors(); }} />

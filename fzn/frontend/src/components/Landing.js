@@ -550,7 +550,7 @@ export default function Landing() {
             <a href="https://www.facebook.com/" target="_blank" rel="noreferrer" className="ln-social-link" aria-label="Facebook">fb</a>
             <a href="https://www.twitter.com/" target="_blank" rel="noreferrer" className="ln-social-link" aria-label="Twitter">tw</a>
           </div>
-          <p className="ln-copyright">© Royal Fitness 2025 — All Rights Reserved</p>
+          <p className="ln-copyright">© Royal Fitness 2026 — All Rights Reserved</p>
         </Container>
       </footer>
     </>
